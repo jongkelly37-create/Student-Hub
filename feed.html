@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feed - Student Hub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+            background: #f0f2f5;
+            color: #050505;
+        }
+
+        .navbar {
+            background: white;
+            padding: 12px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-brand {
+            font-size: 24px;
+            font-weight: bold;
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .navbar-menu {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .navbar-menu a {
+            text-decoration: none;
+            color: #65676b;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .navbar-menu a:hover {
+            color: #667eea;
+        }
+
+        .navbar-menu .btn {
+            padding: 8px 16px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .navbar-menu .btn:hover {
+            background: #5568d3;
+        }
+
+        .main-container {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 0 16px;
+        }
+
+        /* Post Creation */
+        .post-creator {
+            background: white;
+            padding: 16px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .creator-header {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .creator-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #ddd;
+            flex-shrink: 0;
+        }
+
+        .creator-avatar img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .creator-input {
+            flex: 1;
+        }
+
+        .post-textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #ccc;
+            border-radius: 20px;
+            font-family: inherit;
+            font-size: 14px;
+            resize: none;
+            outline: none;
+        }
+
+        .post-textarea:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.1);
+        }
+
+        .creator-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 12px;
+        }
+
+        .action-icons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #667eea;
+            font-size: 18px;
+            padding: 8px;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .action-btn:hover {
+            background: #f0f2f5;
+        }
+
+        .post-submit-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .post-submit-btn:hover {
+            background: #5568d3;
+        }
+
+        .post-submit-btn:disabled {
+            background: #ddd;
+            cursor: not-allowed;
+        }
+
+        /* Posts Feed */
+        .posts-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .post-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .post-header {
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .author-info {
+            display: flex;
+            gap: 12px;
+            flex: 1;
+        }
+
+        .author-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #ddd;
+            flex-shrink: 0;
+        }
+
+        .author-avatar img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .author-details {
+            flex: 1;
+        }
+
+        .author-name {
+            font-weight: 600;
+            color: #050505;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .author-name:hover {
+            text-decoration: underline;
+        }
+
+        .author-meta {
+            font-size: 13px;
+            color: #65676b;
+        }
+
+        .author-badge {
+            display: inline-block;
+            background: #e7f3ff;
+            color: #0a66c2;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-left: 8px;
+        }
+
+        .post-menu {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            color: #65676b;
+        }
+
+        .post-content {
+            padding: 12px 16px;
+        }
+
+        .post-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #050505;
+        }
+
+        .post-text {
+            font-size: 14px;
+            line-height: 1.5;
+            color: #050505;
+            margin-bottom: 12px;
+        }
+
+        .post-category {
+            display: inline-block;
+            background: #f0f2f5;
+            color: #667eea;
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .post-images {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 8px;
+            margin: 12px 0;
+        }
+
+        .post-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .post-stats {
+            padding: 8px 16px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: #65676b;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .post-actions {
+            display: flex;
+            padding: 0;
+            list-style: none;
+        }
+
+        .post-action {
+            flex: 1;
+            text-align: center;
+            padding: 8px;
+        }
+
+        .post-action button {
+            background: none;
+            border: none;
+            color: #65676b;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            width: 100%;
+            padding: 8px;
+            border-radius: 4px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .post-action button:hover {
+            background: #f0f2f5;
+            color: #667eea;
+        }
+
+        .post-action button.active {
+            color: #667eea;
+        }
+
+        .post-action button.dislike.active {
+            color: #e4163a;
+        }
+
+        /* Comments Section */
+        .comments-section {
+            padding: 12px 16px;
+            border-top: 1px solid #e5e5e5;
+        }
+
+        .comment-input {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .comment-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #ddd;
+            flex-shrink: 0;
+        }
+
+        .comment-avatar img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .comment-input-field {
+            flex: 1;
+            display: flex;
+            gap: 6px;
+        }
+
+        .comment-input-field input {
+            flex: 1;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 20px;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .comment-input-field input:focus {
+            border-color: #667eea;
+        }
+
+        .comment-input-field button {
+            background: none;
+            border: none;
+            color: #667eea;
+            cursor: pointer;
+            font-size: 18px;
+            padding: 6px;
+        }
+
+        .comments-list {
+            list-style: none;
+        }
+
+        .comment {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+            padding: 8px;
+            background: #f0f2f5;
+            border-radius: 8px;
+        }
+
+        .comment-avatar-small {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #ddd;
+            flex-shrink: 0;
+        }
+
+        .comment-avatar-small img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .comment-content {
+            flex: 1;
+        }
+
+        .comment-author {
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .comment-text {
+            font-size: 13px;
+            line-height: 1.4;
+            color: #050505;
+        }
+
+        .comment-meta {
+            font-size: 12px;
+            color: #65676b;
+            margin-top: 4px;
+        }
+
+        .comment-actions {
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        .comment-actions button {
+            background: none;
+            border: none;
+            color: #65676b;
+            cursor: pointer;
+            margin-right: 12px;
+            padding: 0;
+            font-size: 12px;
+        }
+
+        .comment-actions button:hover {
+            color: #667eea;
+        }
+
+        /* Follow Button */
+        .follow-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .follow-btn:hover {
+            background: #5568d3;
+        }
+
+        .follow-btn.following {
+            background: #e5e5e5;
+            color: #050505;
+        }
+
+        .follow-btn.following:hover {
+            background: #ccc;
+        }
+
+        /* Loading and Empty States */
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #65676b;
+        }
+
+        .loading spinner {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #65676b;
+        }
+
+        .empty-state h3 {
+            margin-bottom: 10px;
+            color: #050505;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #65676b;
+        }
+
+        .modal-title {
+            margin-bottom: 16px;
+            padding-top: 10px;
+        }
+
+        .modal-title h2 {
+            color: #050505;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .main-container {
+                padding: 0 8px;
+            }
+
+            .post-card {
+                border-radius: 0;
+            }
+
+            .post-header {
+                padding: 10px 12px;
+            }
+
+            .post-content {
+                padding: 10px 12px;
+            }
+
+            .navbar-menu {
+                gap: 10px;
+            }
+
+            .creator-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .post-submit-btn {
+                width: 100%;
+            }
+        }
+
+        /* Mobile menu toggle */
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #65676b;
+            padding: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-toggle {
+                display: block;
+            }
+            
+            .navbar-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                padding: 16px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+                gap: 12px;
+            }
+            
+            .navbar-menu.show {
+                display: flex;
+            }
+            
+            .navbar-menu a, .navbar-menu .btn {
+                padding: 12px 0;
+                border-bottom: 1px solid #e4e6ea;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-brand">Student Hub</a>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">☰</button>
+            <div class="navbar-menu" id="navMenu">
+                <a href="feed.html">Feed</a>
+                <a href="profile.html" id="userProfileLink">Profile</a>
+                <a href="chat.html">Messages</a>
+                <button class="btn" id="logoutBtn">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Post Creator -->
+        <div class="post-creator" id="postCreator">
+            <div class="creator-header">
+                <div class="creator-avatar">
+                    <img id="currentUserAvatar" src="" alt="Your avatar">
+                </div>
+                <div class="creator-input">
+                    <textarea class="post-textarea" id="postContent" placeholder="What's on your mind?" rows="3"></textarea>
+                    <input type="text" id="postTitle" placeholder="Post title (optional)" style="display: none;">
+                </div>
+            </div>
+            <div class="creator-actions">
+                <div class="action-icons">
+                    <button class="action-btn" title="Add image" onclick="document.getElementById('postImage').click()">
+                        🖼️
+                    </button>
+                    <button class="action-btn" title="Add category">
+                        📁
+                    </button>
+                </div>
+                <button class="post-submit-btn" id="submitPostBtn">Post</button>
+            </div>
+            <input type="file" id="postImage" style="display: none;" accept="image/*">
+        </div>
+
+        <!-- Posts Feed -->
+        <div class="posts-container" id="postsContainer">
+            <div class="loading">
+                <spinner></spinner>
+                Loading posts...
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script>
+        // Check if user is logged in
+        function checkAuth() {
+            const token = localStorage.getItem('token');
+            if (!token) {
+                window.location.href = 'login.html';
+                return false;
+            }
+            return true;
+        }
+
+        // Load current user info
+        async function loadCurrentUser() {
+            try {
+                const response = await api.getProfile();
+                const user = response.data || response;
+                if (user) {
+                    document.getElementById('currentUserAvatar').src = user.profilePicture || 'https://via.placeholder.com/40';
+                    document.getElementById('userProfileLink').href = `profile.html?id=${user._id}`;
+                }
+            } catch (error) {
+                console.error('Error loading user:', error);
+            }
+        }
+
+        // Load posts
+        async function loadPosts() {
+            try {
+                const postsData = await api.getPosts(1, 20);
+                const container = document.getElementById('postsContainer');
+                container.innerHTML = '';
+
+                if (!postsData.data || postsData.data.length === 0) {
+                    container.innerHTML = '<div class="empty-state"><h3>No posts yet</h3><p>Be the first to share something!</p></div>';
+                    return;
+                }
+
+                postsData.data.forEach(post => {
+                    container.appendChild(createPostElement(post));
+                });
+            } catch (error) {
+                console.error('Error loading posts:', error);
+                document.getElementById('postsContainer').innerHTML = '<div class="empty-state"><h3>Error loading posts</h3></div>';
+            }
+        }
+
+        // Create post element
+        function createPostElement(post) {
+            const postDiv = document.createElement('div');
+            postDiv.className = 'post-card';
+            postDiv.id = `post-${post._id}`;
+
+            const likeCount = post.likes ? post.likes.length : 0;
+            const commentCount = post.comments ? post.comments.length : 0;
+            const currentUserId = localStorage.getItem('userId');
+            const isLiked = post.likes && post.likes.some(like => like.user && like.user._id === currentUserId);
+            const isAuthor = post.author._id === currentUserId;
+
+            let imagesHTML = '';
+            if (post.images && post.images.length > 0) {
+                imagesHTML = '<div class="post-images">' + 
+                    post.images.map(img => `<img src="${img.url}" alt="Post image" class="post-image">`).join('') + 
+                    '</div>';
+            }
+
+            postDiv.innerHTML = `
+                <div class="post-header">
+                    <div class="author-info">
+                        <div class="author-avatar">
+                            <img src="${post.author.profilePicture || 'https://via.placeholder.com/40'}" alt="${post.author.name}">
+                            <span class="status-dot ${post.author.isOnline ? 'online' : 'offline'}" title="${post.author.isOnline ? 'Online' : 'Offline'}"></span>
+                        </div>
+                        <div class="author-details">
+                            <div>
+                                <a href="profile.html?id=${post.author._id}" class="author-name">${post.author.name}</a>
+                                ${post.author.educationLevel ? `<span class="author-badge">${post.author.educationLevel}</span>` : ''}
+                                <button class="follow-btn ${post.author._id === currentUserId ? 'hidden' : ''}" data-user-id="${post.author._id}" style="display: ${post.author._id === currentUserId ? 'none' : 'inline-block'}">Follow</button>
+                            </div>
+                            <div class="author-meta">${post.author.school || 'Student'} • ${new Date(post.createdAt).toLocaleDateString()}</div>
+                        </div>
+                    </div>
+                    <button class="post-menu">⋮</button>
+                </div>
+                <div class="post-content">
+                    ${post.category ? `<div class="post-category">${post.category}</div>` : ''}
+                    <div class="post-title">${post.title}</div>
+                    <div class="post-text">${post.content}</div>
+                    ${imagesHTML}
+                </div>
+                <div class="post-stats">
+                    <span>${likeCount} Likes</span>
+                    <span>${commentCount} Comments</span>
+                </div>
+                <ul class="post-actions">
+                    <li class="post-action">
+                        <button class="like-btn ${isLiked ? 'active' : ''}" data-post-id="${post._id}">
+                            ${isLiked ? '👍' : '🤍'} Like
+                        </button>
+                    </li>
+                    <li class="post-action">
+                        <button class="comment-btn" data-post-id="${post._id}">
+                            💬 Comment
+                        </button>
+                    </li>
+                    <li class="post-action">
+                        <button class="share-btn" data-post-id="${post._id}">
+                            📤 Share
+                        </button>
+                    </li>
+                </ul>
+                <div class="comments-section" id="comments-${post._id}">
+                    <div class="comment-input">
+                        <div class="comment-avatar-small">
+                            <img id="avatar-${post._id}" src="" alt="Your avatar">
+                        </div>
+                        <div class="comment-input-field">
+                            <input type="text" class="comment-input-field-input" placeholder="Write a comment..." data-post-id="${post._id}">
+                            <button class="submit-comment-btn" data-post-id="${post._id}">📤</button>
+                        </div>
+                    </div>
+                    <ul class="comments-list" id="comments-list-${post._id}">
+                    </ul>
+                </div>
+            `;
+
+            // Set user avatar for comment
+            loadCurrentUser().then(() => {
+                const currentUserData = localStorage.getItem('user');
+                if (currentUserData) {
+                    const user = JSON.parse(currentUserData);
+                    const avatarImg = postDiv.querySelector(`#avatar-${post._id}`);
+                    if (avatarImg) {
+                        avatarImg.src = user.profilePicture || 'https://via.placeholder.com/32';
+                    }
+                }
+            });
+
+            // Add event listeners
+            postDiv.querySelector('.like-btn').addEventListener('click', () => toggleLike(post._id, postDiv));
+            postDiv.querySelector('.comment-btn').addEventListener('click', () => toggleComments(postDiv));
+            postDiv.querySelector('.submit-comment-btn').addEventListener('click', () => submitComment(post._id, postDiv));
+            postDiv.querySelector('.comment-input-field-input').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') submitComment(post._id, postDiv);
+            });
+
+            // Follow button
+            const followBtn = postDiv.querySelector('.follow-btn');
+            if (followBtn) {
+                followBtn.addEventListener('click', () => toggleFollow(post.author._id, followBtn));
+            }
+
+            // Load comments
+            loadComments(post._id, postDiv);
+
+            return postDiv;
+        }
+
+        // Toggle like
+        async function toggleLike(postId, postElement) {
+            try {
+                await api.likePost(postId);
+                const likeBtn = postElement.querySelector('.like-btn');
+                likeBtn.classList.toggle('active');
+                loadPosts(); // Reload to see updated counts
+            } catch (error) {
+                console.error('Error liking post:', error);
+            }
+        }
+
+        // Toggle comments visibility
+        function toggleComments(postElement) {
+            const commentSection = postElement.querySelector('.comment-input-field-input');
+            commentSection.focus();
+        }
+
+        // Submit comment
+        async function submitComment(postId, postElement) {
+            const input = postElement.querySelector(`[data-post-id="${postId}"]:not(.submit-comment-btn)`);
+            const content = input.value.trim();
+            if (!content) return;
+
+            try {
+                await api.addComment(postId, content);
+                input.value = '';
+                loadComments(postId, postElement);
+            } catch (error) {
+                console.error('Error adding comment:', error);
+            }
+        }
+
+        // Load comments
+        async function loadComments(postId, postElement) {
+            try {
+                const post = await api.getPost(postId);
+                const commentsList = postElement.querySelector(`#comments-list-${postId}`);
+                commentsList.innerHTML = '';
+
+                if (post.comments && post.comments.length > 0) {
+                    post.comments.forEach(comment => {
+                        const commentLi = document.createElement('li');
+                        commentLi.innerHTML = `
+                            <div class="comment">
+                                <div class="comment-avatar-small">
+                                    <img src="${comment.author.profilePicture || 'https://via.placeholder.com/28'}" alt="${comment.author.name}">
+                                </div>
+                                <div class="comment-content">
+                                    <div class="comment-author">${comment.author.name}</div>
+                                    <div class="comment-text">${comment.content}</div>
+                                    <div class="comment-meta">${new Date(comment.createdAt).toLocaleDateString()}</div>
+                                </div>
+                            </div>
+                        `;
+                        commentsList.appendChild(commentLi);
+                    });
+                }
+            } catch (error) {
+                console.error('Error loading comments:', error);
+            }
+        }
+
+        // Toggle follow
+        async function toggleFollow(userId, button) {
+            try {
+                const isFollowing = button.classList.contains('following');
+                if (isFollowing) {
+                    await api.unfollowUser(userId);
+                    button.classList.remove('following');
+                    button.textContent = 'Follow';
+                } else {
+                    await api.followUser(userId);
+                    button.classList.add('following');
+                    button.textContent = 'Following';
+                }
+            } catch (error) {
+                console.error('Error toggling follow:', error);
+            }
+        }
+
+        // Submit new post
+        document.getElementById('submitPostBtn').addEventListener('click', async () => {
+            const title = document.getElementById('postTitle').value.trim();
+            const content = document.getElementById('postContent').value.trim();
+
+            if (!content) {
+                alert('Please write something to post');
+                return;
+            }
+
+            try {
+                const formData = new FormData();
+                formData.append('title', title || 'Untitled Post');
+                formData.append('content', content);
+                formData.append('category', 'General');
+
+                const imageFile = document.getElementById('postImage').files[0];
+                if (imageFile) {
+                    formData.append('images', imageFile);
+                }
+
+                await api.createPost(formData);
+                document.getElementById('postContent').value = '';
+                document.getElementById('postTitle').value = '';
+                document.getElementById('postImage').value = '';
+                loadPosts();
+            } catch (error) {
+                console.error('Error creating post:', error);
+                alert('Error creating post: ' + error.message);
+            }
+        });
+
+        // Logout
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            localStorage.removeItem('userId');
+            window.location.href = 'login.html';
+        });
+
+        // Initialize
+        if (checkAuth()) {
+            loadCurrentUser();
+            loadPosts();
+            setInterval(loadPosts, 30000); // Refresh every 30 seconds
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Student Hub - Connect, Learn, and Grow. Share notes, find jobs, buy/sell items, and network with students worldwide.">
+    <meta name="keywords" content="student platform, notes sharing, jobs for students, marketplace, forums">
+    <title>Student Hub - Connect, Learn, and Grow</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .landing-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .landing-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+        
+        .landing-hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.95;
+        }
+        
+        .landing-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+        
+        .landing-buttons .btn {
+            background: white;
+            color: #667eea;
+            font-weight: 600;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .landing-buttons .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+        
+        .features-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.2);
+            border-color: #667eea;
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+        
+        .feature-card p {
+            color: #666;
+            line-height: 1.6;
+            margin: 0;
+        }
+        
+        .stats-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 2rem;
+            margin: 4rem 0;
+        }
+        
+        .stats-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+        
+        .stat-item h4 {
+            font-size: 2.5rem;
+            margin: 0;
+            color: white;
+        }
+        
+        .stat-item p {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.9);
+            margin: 0.5rem 0 0 0;
+        }
+        
+        .activity-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+        
+        .activity-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+        
+        .activity-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-left: 4px solid #667eea;
+            transition: all 0.3s;
+        }
+        
+        .activity-card:hover {
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.2);
+            transform: translateY(-3px);
+        }
+        
+        .activity-card h4 {
+            margin: 0 0 1rem 0;
+            color: #2c3e50;
+        }
+        
+        .activity-card p {
+            color: #666;
+            line-height: 1.6;
+            margin: 0;
+        }
+        
+        .cta-section {
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 12px;
+            padding: 3rem 2rem;
+            text-align: center;
+            max-width: 800px;
+            margin: 4rem auto;
+        }
+        
+        .cta-section h2 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+        
+        .cta-section p {
+            color: #666;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .cta-buttons .btn {
+            padding: 0.8rem 2rem;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">📚 Student Hub</div>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">☰</button>
+            <ul id="navMenu">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#activity">Community</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="register.html" style="background: #667eea; color: white; padding: 0.6rem 1rem; border-radius: 5px; text-decoration: none;">Sign Up</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="landing-hero">
+            <h1>Welcome to Student Hub</h1>
+            <p>Your all-in-one platform for learning, connecting, and growing. Share knowledge, find opportunities, and build your future with students worldwide.</p>
+            <div class="landing-buttons">
+                <a href="register.html" class="btn">Get Started</a>
+                <a href="login.html" class="btn" style="background: rgba(255,255,255,0.2); color: white; border: 2px solid white;">Login</a>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="features-section">
+            <h2 class="section-title">Everything You Need</h2>
+            <p class="section-subtitle">A comprehensive platform designed for modern students</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📚</div>
+                    <h3>Study Materials</h3>
+                    <p>Access thousands of shared notes, study guides, and resources from students across all disciplines and universities.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">💼</div>
+                    <h3>Career Opportunities</h3>
+                    <p>Discover internships, part-time jobs, and full-time positions tailored specifically for students and recent graduates.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🛒</div>
+                    <h3>Marketplace</h3>
+                    <p>Buy and sell textbooks, electronics, course materials, and other student essentials at competitive prices.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3>Real-Time Chat</h3>
+                    <p>Stay connected with classmates through instant messaging, group chats, and video call integration.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">👥</div>
+                    <h3>Community Forum</h3>
+                    <p>Join discussions, ask questions, and share advice with students from your university and worldwide.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Smart Recommendations</h3>
+                    <p>Personalized suggestions based on your courses, interests, major, and academic goals.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats-section">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h4>50,000+</h4>
+                    <p>Active Students</p>
+                </div>
+                <div class="stat-item">
+                    <h4>100+</h4>
+                    <p>Universities</p>
+                </div>
+                <div class="stat-item">
+                    <h4>10,000+</h4>
+                    <p>Study Materials</p>
+                </div>
+                <div class="stat-item">
+                    <h4>5,000+</h4>
+                    <p>Job Postings</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Activity Section -->
+        <section id="activity" class="activity-section">
+            <h2 class="section-title">Latest Community Activity</h2>
+            <p class="section-subtitle">See what's happening right now in Student Hub</p>
+            
+            <div class="activity-grid">
+                <div class="activity-card">
+                    <h4>📖 New Study Guide Added</h4>
+                    <p>"Advanced Organic Chemistry Notes" - Complete coverage of mechanisms and reactions. Perfect for exam prep. By: Sarah J.</p>
+                </div>
+                
+                <div class="activity-card">
+                    <h4>💼 Internship Opportunity</h4>
+                    <p>Google - Software Engineering Intern - Summer 2024. Competitive salary, mentorship, and remote options available.</p>
+                </div>
+                
+                <div class="activity-card">
+                    <h4>🛒 Marketplace Hit</h4>
+                    <p>"Calculus Textbook Edition 12" - Like new condition, used only one semester. $35. Located near campus.</p>
+                </div>
+                
+                <div class="activity-card">
+                    <h4>💬 Study Group Formed</h4>
+                    <p>"Data Structures Mastery" - Weekly video calls, problem solving, and peer review. All levels welcome!</p>
+                </div>
+                
+                <div class="activity-card">
+                    <h4>🎯 Forum Discussion</h4>
+                    <p>"Best Practices for Code Review" - 47 replies. Industry experts sharing insights and experiences.</p>
+                </div>
+                
+                <div class="activity-card">
+                    <h4>🏆 Top Contributor</h4>
+                    <p>"Michael R." reached 5,000 reputation points for exceptional notes and helpful forum responses!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <h2>Join Thousands of Students Today</h2>
+            <p>Create your free account and start connecting with students, sharing knowledge, and building your career.</p>
+            <div class="cta-buttons">
+                <a href="register.html" class="btn btn-primary">Create Free Account</a>
+                <a href="login.html" class="btn btn-outline">Already a Member? Login</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content" style="max-width: 1200px; margin: 0 auto;">
+            <div class="footer-section">
+                <h3>Student Hub</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="register.html">Get Started</a></li>
+                    <li><a href="login.html">Login</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Features</h3>
+                <ul>
+                    <li><a href="notes.html">Study Materials</a></li>
+                    <li><a href="jobs.html">Job Board</a></li>
+                    <li><a href="marketplace.html">Marketplace</a></li>
+                    <li><a href="forum.html">Forum</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Community</h3>
+                <ul>
+                    <li><a href="chat.html">Chat</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="#privacy">Privacy Policy</a></li>
+                    <li><a href="#terms">Terms of Service</a></li>
+                    <li><a href="#conduct">Code of Conduct</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Student Hub. Empowering students worldwide. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth-handler.js"></script>
+    <script>
+        // Update navigation for logged-in users on homepage
+        document.addEventListener('DOMContentLoaded', function() {
+            const token = localStorage.getItem('studentHubToken') || localStorage.getItem('token');
+            const currentUser = getCurrentUser();
+            
+            if (token && currentUser) {
+                // Update navigation for logged-in users
+                const navLinks = document.querySelector('header nav ul');
+                if (navLinks) {
+                    navLinks.innerHTML = `
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="feed.html">Feed</a></li>
+                        <li><a href="profile.html">Profile</a></li>
+                        <li><a href="notes.html">Notes</a></li>
+                        <li><a href="jobs.html">Jobs</a></li>
+                        <li><a href="chat.html">Messages</a></li>
+                        <li style="cursor: pointer;"><a onclick="logout()" style="cursor: pointer;">Logout</a></li>
+                    `;
+                }
+                
+                // Update CTA buttons
+                const buttons = document.querySelector('.landing-buttons');
+                if (buttons) {
+                    buttons.innerHTML = `
+                        <a href="feed.html" class="btn">Go to Feed →</a>
+                        <a href="dashboard.html" class="btn" style="background: rgba(255,255,255,0.2); color: white; border: 2px solid white;">Dashboard</a>
+                    `;
+                }
+                
+                const ctaButtons  = document.querySelector('.cta-buttons');
+                if (ctaButtons) {
+                    ctaButtons.innerHTML = `
+                        <a href="feed.html" class="btn btn-primary">Go to Feed</a>
+                        <a href="profile.html" class="btn" style="background: transparent; color: #667eea; border: 2px solid #667eea;">My Profile</a>
+                    `;
+                }
+            } else {
+                // Logged out view - ensure login/register buttons show
+                const buttons = document.querySelector('.landing-buttons');
+                if (buttons && buttons.innerHTML.includes('dashf')) {
+                    buttons.innerHTML = `
+                        <a href="login.html" class="btn">Login</a>
+                        <a href="register.html" class="btn" style="background: rgba(255,255,255,0.2); color: white; border: 2px solid white;">Sign Up</a>
+                    `;
+                }
+            }
+        });
+    </script>
+</body>
+</html>

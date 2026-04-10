@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Hub - Study Notes & Resources</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .notes-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .notes-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .notes-hero p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .notes-controls {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .search-bar {
+            flex: 1;
+            min-width: 250px;
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .filter-select {
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            min-width: 150px;
+        }
+
+        .upload-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .upload-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .notes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .note-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .note-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .note-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .note-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .note-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .note-subject {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .note-content {
+            padding: 1.5rem;
+        }
+
+        .note-description {
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+            font-size: 0.95rem;
+        }
+
+        .note-meta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        .note-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .note-stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .note-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            color: #ffa500;
+        }
+
+        .note-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            flex: 1;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #667eea;
+            border: 1px solid #e0e0e0;
+        }
+
+        .btn-secondary:hover {
+            background: #e9ecef;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #666;
+        }
+
+        .empty-state h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        .empty-state p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            color: #2c3e50;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .file-input-container {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .file-input-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            border: 2px dashed #667eea;
+            border-radius: 8px;
+            background: #f8f9ff;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .file-input-label:hover {
+            background: #eef2ff;
+            border-color: #5a67d8;
+        }
+
+        .file-input-label i {
+            margin-right: 0.5rem;
+            color: #667eea;
+        }
+
+        .file-name {
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .notes-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .notes-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .note-meta {
+                grid-template-columns: 1fr;
+            }
+
+            .note-stats {
+                flex-direction: column;
+                gap: 0.5rem;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">📚 Student Hub</div>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">☰</button>
+            <ul id="navMenu">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="notes.html" class="active">Notes</a></li>
+                <li><a href="jobs.html">Jobs</a></li>
+                <li><a href="marketplace.html">Marketplace</a></li>
+                <li><a href="forum.html">Forum</a></li>
+                <li><a href="chat.html">Chat</a></li>
+                <li><a href="profile.html">Profile</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="notes-hero">
+            <h1>📚 Study Notes & Resources</h1>
+            <p>Share and discover high-quality study materials from students worldwide</p>
+        </section>
+
+        <div class="container">
+            <div class="notes-controls">
+                <input type="text" class="search-bar" placeholder="🔍 Search notes..." id="searchInput">
+                <select class="filter-select" id="subjectFilter">
+                    <option value="">All Subjects</option>
+                    <option value="mathematics">🧮 Mathematics</option>
+                    <option value="physics">⚛️ Physics</option>
+                    <option value="chemistry">🧪 Chemistry</option>
+                    <option value="biology">🧬 Biology</option>
+                    <option value="computer-science">💻 Computer Science</option>
+                    <option value="engineering">⚙️ Engineering</option>
+                    <option value="business">💼 Business</option>
+                    <option value="other">📚 Other</option>
+                </select>
+                <select class="filter-select" id="universityFilter">
+                    <option value="">All Schools</option>
+                    <option value="harvard">Harvard University</option>
+                    <option value="mit">MIT</option>
+                    <option value="stanford">Stanford University</option>
+                    <option value="oxford">Oxford University</option>
+                    <option value="cambridge">Cambridge University</option>
+                    <option value="lincoln">Lincoln High School</option>
+                    <option value="washington">Washington High School</option>
+                    <option value="stanford">Stanford</option>
+                    <option value="oxford">Oxford</option>
+                    <option value="cambridge">Cambridge</option>
+                </select>
+                <button class="upload-btn" id="uploadBtn">⬆️ Upload Notes</button>
+            </div>
+
+            <div class="notes-grid" id="notesGrid">
+                <div class="empty-state" id="emptyState">
+                    <h3>📝 No notes found</h3>
+                    <p>Be the first to share your study materials!</p>
+                    <button class="upload-btn" id="emptyUploadBtn">Upload Your First Notes</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Upload Notes Modal -->
+    <div class="modal" id="uploadModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📤 Upload Study Notes</h2>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+
+            <form id="uploadForm">
+                <div class="form-group">
+                    <label for="noteTitle">Note Title *</label>
+                    <input type="text" id="noteTitle" required placeholder="e.g., Advanced Calculus Study Guide">
+                </div>
+
+                <div class="form-group">
+                    <label for="noteSubject">Subject *</label>
+                    <select id="noteSubject" required>
+                        <option value="">Select Subject</option>
+                        <option value="mathematics">🧮 Mathematics</option>
+                        <option value="physics">⚛️ Physics</option>
+                        <option value="chemistry">🧪 Chemistry</option>
+                        <option value="biology">🧬 Biology</option>
+                        <option value="computer-science">💻 Computer Science</option>
+                        <option value="engineering">⚙️ Engineering</option>
+                        <option value="business">💼 Business</option>
+                        <option value="other">📚 Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="noteDescription">Description *</label>
+                    <textarea id="noteDescription" required placeholder="Brief description of what these notes cover..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="noteUniversity">University/School</label>
+                    <input type="text" id="noteUniversity" placeholder="e.g., Harvard University">
+                </div>
+
+                <div class="form-group">
+                    <label for="noteFile">Upload File *</label>
+                    <div class="file-input-container">
+                        <input type="file" id="noteFile" class="file-input" accept=".pdf,.doc,.docx,.txt,.ppt,.pptx" required>
+                        <label for="noteFile" class="file-input-label">
+                            <i>📎</i> Click to select file (PDF, DOC, TXT, PPT - Max 10MB)
+                        </label>
+                        <div class="file-name" id="fileName"></div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="visibility">Visibility</label>
+                    <select id="visibility">
+                        <option value="public">🌐 Public (Everyone can see)</option>
+                        <option value="university">🏫 University Only</option>
+                        <option value="friends">👥 Friends Only</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="upload-btn" style="width: 100%;" id="submitBtn">
+                    📤 Upload Notes
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Student Hub</h4>
+                <p>Connecting students worldwide for academic success and collaboration.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="jobs.html">Job Board</a></li>
+                    <li><a href="marketplace.html">Marketplace</a></li>
+                    <li><a href="forum.html">Discussion Forum</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#help">Help Center</a></li>
+                    <li><a href="#contact">Contact Us</a></li>
+                    <li><a href="#privacy">Privacy Policy</a></li>
+                    <li><a href="#terms">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Student Hub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth-handler.js"></script>
+    <script>
+        // Notes functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            loadNotes();
+            setupEventListeners();
+        });
+
+        function setupEventListeners() {
+            // Upload buttons
+            document.getElementById('uploadBtn').addEventListener('click', openUploadModal);
+            document.getElementById('emptyUploadBtn').addEventListener('click', openUploadModal);
+
+            // Modal controls
+            document.getElementById('modalClose').addEventListener('click', closeUploadModal);
+            document.getElementById('uploadModal').addEventListener('click', function(e) {
+                if (e.target === this) closeUploadModal();
+            });
+
+            // File input
+            document.getElementById('noteFile').addEventListener('change', handleFileSelect);
+
+            // Form submission
+            document.getElementById('uploadForm').addEventListener('submit', handleUploadNote);
+
+            // Search and filter
+            document.getElementById('searchInput').addEventListener('input', filterNotes);
+            document.getElementById('subjectFilter').addEventListener('change', filterNotes);
+            document.getElementById('universityFilter').addEventListener('change', filterNotes);
+        }
+
+        function openUploadModal() {
+            document.getElementById('uploadModal').classList.add('show');
+        }
+
+        function closeUploadModal() {
+            document.getElementById('uploadModal').classList.remove('show');
+            document.getElementById('uploadForm').reset();
+            document.getElementById('fileName').textContent = '';
+        }
+
+        function handleFileSelect(e) {
+            const file = e.target.files[0];
+            const fileNameDiv = document.getElementById('fileName');
+
+            if (file) {
+                const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
+                fileNameDiv.textContent = `${file.name} (${sizeMB} MB)`;
+                fileNameDiv.style.color = sizeMB > 10 ? '#f44336' : '#4CAF50';
+            } else {
+                fileNameDiv.textContent = '';
+            }
+        }
+
+        async function handleUploadNote(e) {
+            e.preventDefault();
+
+            const submitBtn = document.getElementById('submitBtn');
+            const originalText = submitBtn.textContent;
+
+            try {
+                submitBtn.textContent = '📤 Uploading...';
+                submitBtn.disabled = true;
+
+                const formData = new FormData();
+                formData.append('title', document.getElementById('noteTitle').value);
+                formData.append('subject', document.getElementById('noteSubject').value);
+                formData.append('description', document.getElementById('noteDescription').value);
+                formData.append('university', document.getElementById('noteUniversity').value);
+                formData.append('visibility', document.getElementById('visibility').value);
+
+                const fileInput = document.getElementById('noteFile');
+                if (fileInput.files[0]) {
+                    formData.append('attachments', fileInput.files[0]);
+                }
+
+                formData.append('content', document.getElementById('noteDescription').value);
+
+                // Set isPublic from visibility preference
+                const visibility = document.getElementById('visibility').value;
+                formData.append('isPublic', visibility === 'public');
+
+                const response = await api.uploadNote(formData);
+
+                if (response.success) {
+                    showNotification('Notes uploaded successfully!', 'success');
+                    closeUploadModal();
+                    loadNotes();
+                }
+            } catch (error) {
+                showNotification(error.message || 'Failed to upload notes', 'error');
+            } finally {
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+            }
+        }
+
+        async function loadNotes() {
+            try {
+                const response = await api.getNotes();
+                displayNotes(response.data || []);
+            } catch (error) {
+                console.error('Failed to load notes:', error);
+                displayNotes([]);
+            }
+        }
+
+        function displayNotes(notes) {
+            const grid = document.getElementById('notesGrid');
+            const emptyState = document.getElementById('emptyState');
+
+            if (notes.length === 0) {
+                emptyState.style.display = 'block';
+                grid.innerHTML = '';
+                grid.appendChild(emptyState);
+                return;
+            }
+
+            emptyState.style.display = 'none';
+            grid.innerHTML = '';
+
+            notes.forEach(note => {
+                const noteCard = createNoteCard(note);
+                grid.appendChild(noteCard);
+            });
+        }
+
+        function createNoteCard(note) {
+            const card = document.createElement('div');
+            card.className = 'note-card';
+
+            const subjectEmoji = getSubjectEmoji(note.subject);
+            const rating = note.averageRating || 0;
+            const stars = '⭐'.repeat(Math.floor(rating)) + '☆'.repeat(5 - Math.floor(rating));
+
+            card.innerHTML = `
+                <div class="note-header">
+                    <div class="note-icon">${subjectEmoji}</div>
+                    <h3 class="note-title">${note.title}</h3>
+                    <div class="note-subject">${note.subject}</div>
+                </div>
+                <div class="note-content">
+                    <p class="note-description">${note.description.length > 120 ? note.description.substring(0, 120) + '...' : note.description}</p>
+                    <div class="note-meta">
+                        <div class="note-meta-item">📄 ${note.fileSize || 'N/A'}</div>
+                        <div class="note-meta-item">📅 ${new Date(note.createdAt).toLocaleDateString()}</div>
+                        <div class="note-meta-item">👤 ${note.author?.name || 'Anonymous'}</div>
+                        <div class="note-meta-item">🏫 ${note.author?.school || note.school || 'General'}</div>
+                    </div>
+                    <div class="note-stats">
+                        <div class="note-rating">
+                            ${stars} (${note.ratingCount || 0})
+                        </div>
+                        <div>⬇️ ${note.downloadCount || 0} downloads</div>
+                    </div>
+                    <div class="note-actions">
+                        <button class="btn-primary" onclick="downloadNote('${note._id}')">⬇️ Download</button>
+                        <button class="btn-secondary" onclick="viewNote('${note._id}')">👁️ Preview</button>
+                    </div>
+                </div>
+            `;
+
+            return card;
+        }
+
+        function getSubjectEmoji(subject) {
+            const emojis = {
+                'mathematics': '🧮',
+                'physics': '⚛️',
+                'chemistry': '🧪',
+                'biology': '🧬',
+                'computer-science': '💻',
+                'engineering': '⚙️',
+                'business': '💼',
+                'other': '📚'
+            };
+            return emojis[subject] || '📚';
+        }
+
+        function filterNotes() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const subjectFilter = document.getElementById('subjectFilter').value;
+            const universityFilter = document.getElementById('universityFilter').value;
+            const cards = document.querySelectorAll('.note-card');
+
+            cards.forEach(card => {
+                const title = card.querySelector('.note-title').textContent.toLowerCase();
+                const subject = card.querySelector('.note-subject').textContent.toLowerCase();
+                const description = card.querySelector('.note-description').textContent.toLowerCase();
+                const school = card.textContent.toLowerCase();
+
+                const matchesSearch = title.includes(searchTerm) || description.includes(searchTerm);
+                const matchesSubject = !subjectFilter || subject.includes(subjectFilter.toLowerCase());
+                const matchesSchool = !universityFilter || school.includes(universityFilter.toLowerCase());
+
+                card.style.display = matchesSearch && matchesSubject && matchesSchool ? 'block' : 'none';
+            });
+        }
+
+        function downloadNote(noteId) {
+            // Redirect to download endpoint
+            window.open(`/api/notes/${noteId}/download`, '_blank');
+        }
+
+        function viewNote(noteId) {
+            // For now, just show a message. In a real app, this would open a preview
+            showNotification('Preview feature coming soon!', 'info');
+        }
+
+        function showNotification(message, type = 'info') {
+            // Remove existing notifications
+            const existing = document.querySelector('.notification');
+            if (existing) existing.remove();
+
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 15px 20px;
+                border-radius: 5px;
+                color: white;
+                font-weight: bold;
+                z-index: 9999;
+                background-color: ${type === 'success' ? '#4CAF50' : type === 'error' ? '#f44336' : '#2196F3'};
+                animation: slideIn 0.3s ease-out;
+            `;
+
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease-out';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

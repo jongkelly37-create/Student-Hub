@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Hub - Community Forum</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .forum-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .forum-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .forum-hero p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .forum-controls {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .search-bar {
+            flex: 1;
+            min-width: 250px;
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .filter-select {
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            min-width: 150px;
+        }
+
+        .new-post-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .new-post-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .category-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .category-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+            color: #2c3e50;
+        }
+
+        .category-description {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        .category-stats {
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        .posts-section {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .posts-header {
+            background: #f8f9fa;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .posts-header h3 {
+            margin: 0;
+            color: #2c3e50;
+        }
+
+        .sort-options {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .sort-btn {
+            background: none;
+            border: 1px solid #e0e0e0;
+            padding: 0.25rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .sort-btn.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .post-item {
+            padding: 1.5rem;
+            border-bottom: 1px solid #f0f0f0;
+            transition: background-color 0.2s;
+        }
+
+        .post-item:hover {
+            background-color: #f8f9fa;
+        }
+
+        .post-item:last-child {
+            border-bottom: none;
+        }
+
+        .post-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.75rem;
+        }
+
+        .post-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin: 0;
+            flex: 1;
+        }
+
+        .post-category {
+            background: #667eea;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-left: 1rem;
+        }
+
+        .post-content {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .post-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        .post-author {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .post-stats {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .post-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.75rem;
+        }
+
+        .action-btn {
+            background: none;
+            border: 1px solid #e0e0e0;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .action-btn:hover {
+            background: #f8f9fa;
+        }
+
+        .action-btn.upvote:hover {
+            background: #e8f5e8;
+            border-color: #4CAF50;
+            color: #4CAF50;
+        }
+
+        .action-btn.comment:hover {
+            background: #e3f2fd;
+            border-color: #2196F3;
+            color: #2196F3;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #666;
+        }
+
+        .empty-state h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        .empty-state p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            color: #2c3e50;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        @media (max-width: 768px) {
+            .forum-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .post-header {
+                flex-direction: column;
+                gap: 0.5rem;
+                align-items: flex-start;
+            }
+
+            .post-category {
+                margin-left: 0;
+                align-self: flex-start;
+            }
+
+            .post-meta {
+                flex-direction: column;
+                gap: 0.5rem;
+                align-items: flex-start;
+            }
+
+            .post-actions {
+                flex-direction: column;
+            }
+
+            .action-btn {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">👥 Student Hub</div>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">☰</button>
+            <ul id="navMenu">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="notes.html">Notes</a></li>
+                <li><a href="jobs.html">Jobs</a></li>
+                <li><a href="marketplace.html">Marketplace</a></li>
+                <li><a href="forum.html" class="active">Forum</a></li>
+                <li><a href="chat.html">Chat</a></li>
+                <li><a href="profile.html">Profile</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="forum-hero">
+            <h1>👥 Community Forum</h1>
+            <p>Connect, discuss, and learn with fellow students from around the world</p>
+        </section>
+
+        <div class="container">
+            <div class="forum-controls">
+                <input type="text" class="search-bar" placeholder="🔍 Search discussions..." id="searchInput">
+                <select class="filter-select" id="categoryFilter">
+                    <option value="">All Categories</option>
+                    <option value="academics">📚 Academics</option>
+                    <option value="career">💼 Career</option>
+                    <option value="lifestyle">🏠 Lifestyle</option>
+                    <option value="tech">💻 Technology</option>
+                    <option value="general">💬 General</option>
+                </select>
+                <button class="new-post-btn" id="newPostBtn">📝 New Discussion</button>
+            </div>
+
+            <div class="categories-grid">
+                <div class="category-card" data-category="academics">
+                    <div class="category-icon">📚</div>
+                    <h3 class="category-title">Academics</h3>
+                    <p class="category-description">Study tips, course recommendations, and academic discussions</p>
+                    <div class="category-stats">1,234 posts • 89 active</div>
+                </div>
+                <div class="category-card" data-category="career">
+                    <div class="category-icon">💼</div>
+                    <h3 class="category-title">Career</h3>
+                    <p class="category-description">Internships, job search, and career advice</p>
+                    <div class="category-stats">856 posts • 67 active</div>
+                </div>
+                <div class="category-card" data-category="lifestyle">
+                    <div class="category-icon">🏠</div>
+                    <h3 class="category-title">Lifestyle</h3>
+                    <p class="category-description">Campus life, housing, and student experiences</p>
+                    <div class="category-stats">543 posts • 45 active</div>
+                </div>
+                <div class="category-card" data-category="tech">
+                    <div class="category-icon">💻</div>
+                    <h3 class="category-title">Technology</h3>
+                    <p class="category-description">Programming, tools, and tech discussions</p>
+                    <div class="category-stats">678 posts • 52 active</div>
+                </div>
+                <div class="category-card" data-category="general">
+                    <div class="category-icon">💬</div>
+                    <h3 class="category-title">General</h3>
+                    <p class="category-description">Everything else student-related</p>
+                    <div class="category-stats">321 posts • 28 active</div>
+                </div>
+            </div>
+
+            <div class="posts-section">
+                <div class="posts-header">
+                    <h3>Recent Discussions</h3>
+                    <div class="sort-options">
+                        <button class="sort-btn active" data-sort="latest">Latest</button>
+                        <button class="sort-btn" data-sort="popular">Popular</button>
+                        <button class="sort-btn" data-sort="trending">Trending</button>
+                    </div>
+                </div>
+
+                <div id="postsContainer">
+                    <div class="empty-state" id="emptyState">
+                        <h3>💬 No discussions yet</h3>
+                        <p>Be the first to start a conversation!</p>
+                        <button class="new-post-btn" id="emptyNewPostBtn">Start a Discussion</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- New Post Modal -->
+    <div class="modal" id="newPostModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📝 Start a Discussion</h2>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+
+            <form id="newPostForm">
+                <div class="form-group">
+                    <label for="postTitle">Discussion Title *</label>
+                    <input type="text" id="postTitle" required placeholder="What's your question or topic?">
+                </div>
+
+                <div class="form-group">
+                    <label for="postCategory">Category *</label>
+                    <select id="postCategory" required>
+                        <option value="">Select Category</option>
+                        <option value="academics">📚 Academics</option>
+                        <option value="career">💼 Career</option>
+                        <option value="lifestyle">🏠 Lifestyle</option>
+                        <option value="tech">💻 Technology</option>
+                        <option value="general">💬 General</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="postContent">Content *</label>
+                    <textarea id="postContent" required placeholder="Share your thoughts, ask questions, or start a discussion..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="tags">Tags (optional)</label>
+                    <input type="text" id="tags" placeholder="e.g., study-tips, internship, programming (comma-separated)">
+                </div>
+
+                <button type="submit" class="new-post-btn" style="width: 100%;" id="submitBtn">
+                    📝 Post Discussion
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Student Hub</h4>
+                <p>Connecting students worldwide for academic success and collaboration.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="jobs.html">Job Board</a></li>
+                    <li><a href="marketplace.html">Marketplace</a></li>
+                    <li><a href="forum.html">Discussion Forum</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#help">Help Center</a></li>
+                    <li><a href="#contact">Contact Us</a></li>
+                    <li><a href="#privacy">Privacy Policy</a></li>
+                    <li><a href="#terms">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Student Hub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth-handler.js"></script>
+    <script>
+        // Forum functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            loadPosts();
+            setupEventListeners();
+        });
+
+        function setupEventListeners() {
+            // New post buttons
+            document.getElementById('newPostBtn').addEventListener('click', openNewPostModal);
+            document.getElementById('emptyNewPostBtn').addEventListener('click', openNewPostModal);
+
+            // Modal controls
+            document.getElementById('modalClose').addEventListener('click', closeNewPostModal);
+            document.getElementById('newPostModal').addEventListener('click', function(e) {
+                if (e.target === this) closeNewPostModal();
+            });
+
+            // Form submission
+            document.getElementById('newPostForm').addEventListener('submit', handleNewPost);
+
+            // Search and filter
+            document.getElementById('searchInput').addEventListener('input', filterPosts);
+            document.getElementById('categoryFilter').addEventListener('change', filterPosts);
+
+            // Category cards
+            document.querySelectorAll('.category-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    const category = this.dataset.category;
+                    document.getElementById('categoryFilter').value = category;
+                    filterPosts();
+                });
+            });
+
+            // Sort options
+            document.querySelectorAll('.sort-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.sort-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    sortPosts(this.dataset.sort);
+                });
+            });
+        }
+
+        function openNewPostModal() {
+            document.getElementById('newPostModal').classList.add('show');
+        }
+
+        function closeNewPostModal() {
+            document.getElementById('newPostModal').classList.remove('show');
+            document.getElementById('newPostForm').reset();
+        }
+
+        async function handleNewPost(e) {
+            e.preventDefault();
+
+            const submitBtn = document.getElementById('submitBtn');
+            const originalText = submitBtn.textContent;
+
+            try {
+                submitBtn.textContent = '📝 Posting...';
+                submitBtn.disabled = true;
+
+                const postData = {
+                    title: document.getElementById('postTitle').value,
+                    category: document.getElementById('postCategory').value,
+                    content: document.getElementById('postContent').value,
+                    tags: document.getElementById('tags').value.split(',').map(tag => tag.trim()).filter(tag => tag)
+                };
+
+                const response = await api.createPost(postData);
+
+                if (response.success) {
+                    showNotification('Discussion posted successfully!', 'success');
+                    closeNewPostModal();
+                    loadPosts();
+                }
+            } catch (error) {
+                showNotification(error.message || 'Failed to post discussion', 'error');
+            } finally {
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+            }
+        }
+
+        async function loadPosts() {
+            try {
+                const response = await api.getPosts();
+                displayPosts(response.data || []);
+            } catch (error) {
+                console.error('Failed to load posts:', error);
+                displayPosts([]);
+            }
+        }
+
+        function displayPosts(posts) {
+            const container = document.getElementById('postsContainer');
+            const emptyState = document.getElementById('emptyState');
+
+            if (posts.length === 0) {
+                emptyState.style.display = 'block';
+                container.innerHTML = '';
+                container.appendChild(emptyState);
+                return;
+            }
+
+            emptyState.style.display = 'none';
+            container.innerHTML = '';
+
+            posts.forEach(post => {
+                const postElement = createPostElement(post);
+                container.appendChild(postElement);
+            });
+        }
+
+        function createPostElement(post) {
+            const postDiv = document.createElement('div');
+            postDiv.className = 'post-item';
+
+            const categoryEmoji = getCategoryEmoji(post.category);
+            const timeAgo = getTimeAgo(new Date(post.createdAt));
+
+            postDiv.innerHTML = `
+                <div class="post-header">
+                    <h4 class="post-title">${post.title}</h4>
+                    <span class="post-category">${categoryEmoji} ${post.category}</span>
+                </div>
+                <p class="post-content">${post.content.length > 200 ? post.content.substring(0, 200) + '...' : post.content}</p>
+                <div class="post-meta">
+                    <div class="post-author">
+                        <span>👤 ${post.author?.name || 'Anonymous'}</span>
+                        <span>•</span>
+                        <span>${timeAgo}</span>
+                    </div>
+                    <div class="post-stats">
+                        <span>👍 ${post.upvotes || 0}</span>
+                        <span>💬 ${post.comments || 0}</span>
+                        <span>👁️ ${post.views || 0}</span>
+                    </div>
+                </div>
+                <div class="post-actions">
+                    <button class="action-btn upvote" onclick="upvotePost('${post._id}')">
+                        👍 Upvote
+                    </button>
+                    <button class="action-btn comment" onclick="viewPost('${post._id}')">
+                        💬 Comment
+                    </button>
+                    <button class="action-btn" onclick="sharePost('${post._id}')">
+                        🔗 Share
+                    </button>
+                </div>
+            `;
+
+            return postDiv;
+        }
+
+        function getCategoryEmoji(category) {
+            const emojis = {
+                'academics': '📚',
+                'career': '💼',
+                'lifestyle': '🏠',
+                'tech': '💻',
+                'general': '💬'
+            };
+            return emojis[category] || '💬';
+        }
+
+        function getTimeAgo(date) {
+            const now = new Date();
+            const diffInSeconds = Math.floor((now - date) / 1000);
+
+            if (diffInSeconds < 60) return 'just now';
+            if (diffInSeconds < 3600) return `${Math.floor(diffInSeconds / 60)}m ago`;
+            if (diffInSeconds < 86400) return `${Math.floor(diffInSeconds / 3600)}h ago`;
+            return `${Math.floor(diffInSeconds / 86400)}d ago`;
+        }
+
+        function filterPosts() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const categoryFilter = document.getElementById('categoryFilter').value;
+            const posts = document.querySelectorAll('.post-item');
+
+            posts.forEach(post => {
+                const title = post.querySelector('.post-title').textContent.toLowerCase();
+                const content = post.querySelector('.post-content').textContent.toLowerCase();
+                const category = post.querySelector('.post-category').textContent.toLowerCase();
+
+                const matchesSearch = title.includes(searchTerm) || content.includes(searchTerm);
+                const matchesCategory = !categoryFilter || category.includes(categoryFilter.toLowerCase());
+
+                post.style.display = matchesSearch && matchesCategory ? 'block' : 'none';
+            });
+        }
+
+        function sortPosts(sortType) {
+            // For now, just reload posts. In a real app, this would sort the existing posts
+            loadPosts();
+        }
+
+        function upvotePost(postId) {
+            // Placeholder for upvote functionality
+            showNotification('Upvote feature coming soon!', 'info');
+        }
+
+        function viewPost(postId) {
+            // Redirect to post detail page or open modal
+            showNotification('Post detail view coming soon!', 'info');
+        }
+
+        function sharePost(postId) {
+            // Copy post URL to clipboard
+            const url = window.location.href + '#post-' + postId;
+            navigator.clipboard.writeText(url).then(() => {
+                showNotification('Post link copied to clipboard!', 'success');
+            });
+        }
+
+        function showNotification(message, type = 'info') {
+            // Remove existing notifications
+            const existing = document.querySelector('.notification');
+            if (existing) existing.remove();
+
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 15px 20px;
+                border-radius: 5px;
+                color: white;
+                font-weight: bold;
+                z-index: 9999;
+                background-color: ${type === 'success' ? '#4CAF50' : type === 'error' ? '#f44336' : '#2196F3'};
+                animation: slideIn 0.3s ease-out;
+            `;
+
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease-out';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

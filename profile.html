@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Student Hub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+            background: #f0f2f5;
+            color: #050505;
+        }
+
+        .navbar {
+            background: white;
+            padding: 12px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-brand {
+            font-size: 24px;
+            font-weight: bold;
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .navbar-menu {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .navbar-menu a {
+            text-decoration: none;
+            color: #65676b;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .navbar-menu a:hover {
+            color: #667eea;
+        }
+
+        .navbar-menu .btn {
+            padding: 8px 16px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .navbar-menu .btn:hover {
+            background: #5568d3;
+        }
+
+        .profile-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .profile-header {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            padding: 30px;
+            margin-bottom: 20px;
+        }
+
+        .cover-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 8px 8px 0 0;
+            margin: -30px -30px 0 -30px;
+            margin-bottom: 20px;
+        }
+
+        .profile-info {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: white;
+            border: 4px solid white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+            flex-shrink: 0;
+            margin-top: -60px;
+        }
+
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-details {
+            flex: 1;
+        }
+
+        .profile-name {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .profile-meta {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            color: #65676b;
+            font-size: 14px;
+        }
+
+        .meta-item strong {
+            color: #050505;
+            margin-right: 4px;
+        }
+
+        .profile-bio {
+            color: #050505;
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+
+        .stats {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 24px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #65676b;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+        }
+
+        .btn-secondary {
+            background: #f0f2f5;
+            color: #050505;
+            border: 1px solid #ccc;
+            padding: 10px 24px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: #e5e5e5;
+        }
+
+        /* Tabs */
+        .profile-tabs {
+            display: flex;
+            gap: 30px;
+            border-bottom: 1px solid #e5e5e5;
+            margin-bottom: 20px;
+            background: white;
+            padding: 12px 30px;
+            border-radius: 8px 8px 0 0;
+        }
+
+        .tab {
+            padding: 12px 0;
+            border: none;
+            background: none;
+            cursor: pointer;
+            color: #65676b;
+            font-weight: 500;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .tab:hover {
+            color: #667eea;
+        }
+
+        .tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        /* Posts Grid */
+        .posts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .post-item {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .post-item:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transform: translateY(-2px);
+        }
+
+        .post-item-image {
+            width: 100%;
+            height: 200px;
+            background: #f0f2f5;
+            object-fit: cover;
+        }
+
+        .post-item-content {
+            padding: 16px;
+        }
+
+        .post-item-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #050505;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .post-item-text {
+            font-size: 14px;
+            color: #65676b;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        .post-item-meta {
+            font-size: 12px;
+            color: #65676b;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Users Grid */
+        .users-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .user-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .user-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 12px;
+            background: #ddd;
+            overflow: hidden;
+        }
+
+        .user-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .user-name {
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: #050505;
+            font-size: 16px;
+        }
+
+        .user-info {
+            font-size: 13px;
+            color: #65676b;
+            margin-bottom: 12px;
+        }
+
+        .user-bio {
+            font-size: 13px;
+            color: #050505;
+            margin-bottom: 12px;
+            min-height: 20px;
+        }
+
+        /* About Section */
+        .about-section {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .about-item h4 {
+            color: #667eea;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .about-item p {
+            color: #050505;
+            font-size: 14px;
+        }
+
+        .badge-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .badge {
+            background: #f0f2f5;
+            padding: 6px 12px;
+            border-radius: 16px;
+            font-size: 13px;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            border-radius: 8px;
+            color: #65676b;
+        }
+
+        .empty-state h3 {
+            color: #050505;
+            margin-bottom: 8px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .profile-header {
+                padding: 20px;
+            }
+
+            .profile-info {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .profile-avatar {
+                margin-top: -40px;
+            }
+
+            .stats {
+                justify-content: center;
+            }
+
+            .action-buttons {
+                flex-wrap: wrap;
+            }
+
+            .posts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .users-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-tabs {
+                padding: 12px 16px;
+                gap: 20px;
+            }
+
+            .about-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Mobile menu toggle */
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #65676b;
+            padding: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-toggle {
+                display: block;
+            }
+            
+            .navbar-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                padding: 16px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+                gap: 12px;
+            }
+            
+            .navbar-menu.show {
+                display: flex;
+            }
+            
+            .navbar-menu a, .navbar-menu .btn {
+                padding: 12px 0;
+                border-bottom: 1px solid #e4e6ea;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-brand">Student Hub</a>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">☰</button>
+            <div class="navbar-menu" id="navMenu">
+                <a href="feed.html">Feed</a>
+                <a href="profile.html" id="userProfileLink">Profile</a>
+                <a href="chat.html">Messages</a>
+                <button class="btn" id="logoutBtn">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Profile Container -->
+    <div class="profile-container">
+        <!-- Profile Header -->
+        <div class="profile-header">
+            <div class="cover-image"></div>
+            <div class="profile-info">
+                <div class="profile-avatar">
+                    <img id="userAvatar" src="" alt="Profile picture">
+                </div>
+                <div class="profile-details">
+                    <div class="profile-name-row">
+                        <div class="profile-name" id="userName">Loading...</div>
+                        <span id="userStatusBadge" class="status-pill offline">Offline</span>
+                    </div>
+                    <div class="profile-meta">
+                        <div class="meta-item" id="userSchool"></div>
+                        <div class="meta-item" id="userEducation"></div>
+                        <div class="meta-item" id="userYear"></div>
+                    </div>
+                    <div class="profile-bio" id="userBio"></div>
+                </div>
+            </div>
+
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-number" id="postCount">0</div>
+                    <div class="stat-label">Posts</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number" id="followerCount">0</div>
+                    <div class="stat-label">Followers</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number" id="followingCount">0</div>
+                    <div class="stat-label">Following</div>
+                </div>
+            </div>
+
+            <div class="action-buttons" id="actionButtons"></div>
+        </div>
+
+        <!-- Tabs -->
+        <div style="background: white; border-radius: 0 0 8px 8px;">
+            <div class="profile-tabs">
+                <button class="tab active" data-tab="posts">Posts</button>
+                <button class="tab" data-tab="followers">Followers</button>
+                <button class="tab" data-tab="following">Following</button>
+                <button class="tab" data-tab="about">About</button>
+            </div>
+
+            <!-- Tab Contents -->
+            <div style="padding: 20px;">
+                <!-- Posts Tab -->
+                <div id="posts-tab" class="tab-content">
+                    <div class="posts-grid" id="userPostsGrid">
+                        <div class="empty-state" style="grid-column: 1/-1;">
+                            <h3>No posts yet</h3>
+                            <p>This user hasn't posted anything yet.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Followers Tab -->
+                <div id="followers-tab" class="tab-content" style="display: none;">
+                    <div class="users-grid" id="followersList">
+                        <div class="empty-state" style="grid-column: 1/-1;">
+                            <h3>No followers yet</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Following Tab -->
+                <div id="following-tab" class="tab-content" style="display: none;">
+                    <div class="users-grid" id="followingList">
+                        <div class="empty-state" style="grid-column: 1/-1;">
+                            <h3>Not following anyone yet</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- About Tab -->
+                <div id="about-tab" class="tab-content" style="display: none;">
+                    <div class="about-section">
+                        <div class="about-item">
+                            <h4>Education</h4>
+                            <p id="aboutEducation">-</p>
+                        </div>
+                        <div class="about-item">
+                            <h4>School/Institution</h4>
+                            <p id="aboutSchool">-</p>
+                        </div>
+                        <div class="about-item">
+                            <h4>Year of Study</h4>
+                            <p id="aboutYear">-</p>
+                        </div>
+                        <div class="about-item">
+                            <h4>Skills</h4>
+                            <div class="badge-list" id="skillsList"></div>
+                        </div>
+                        <div class="about-item">
+                            <h4>Interests</h4>
+                            <div class="badge-list" id="interestsList"></div>
+                        </div>
+                        <div class="about-item">
+                            <h4>Joined</h4>
+                            <p id="joinedDate">-</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script>
+        // Get user ID from URL
+        const params = new URLSearchParams(window.location.search);
+        const userId = params.get('id');
+        const currentUserId = localStorage.getItem('userId');
+
+        // Check if user is logged in
+        function checkAuth() {
+            const token = localStorage.getItem('token');
+            if (!token) {
+                window.location.href = 'login.html';
+                return false;
+            }
+            return true;
+        }
+
+        // Load current user info
+        async function loadCurrentUser() {
+            try {
+                const response = await api.getProfile();
+                const user = response.data || response;
+                document.getElementById('userProfileLink').href = `profile.html?id=${user._id}`;
+            } catch (error) {
+                console.error('Error loading current user:', error);
+            }
+        }
+
+        // Load profile
+        async function loadProfile() {
+            try {
+                const profileId = userId || currentUserId;
+                const response = await api.getUser(profileId);
+                const user = response.data || response;
+
+                // Update profile info
+                document.getElementById('userAvatar').src = user.profilePicture || 'https://via.placeholder.com/120';
+                document.getElementById('userName').textContent = user.name;
+                document.getElementById('userSchool').textContent = `📍 ${user.school || 'N/A'}`;
+                document.getElementById('userEducation').textContent = `🎓 ${user.educationLevel || 'N/A'}`;
+                document.getElementById('userYear').textContent = `📚 ${user.yearOfStudy || 'N/A'}`;
+                document.getElementById('userBio').textContent = user.bio || 'No bio yet';
+
+                const statusBadge = document.getElementById('userStatusBadge');
+                if (statusBadge) {
+                    if (user.isOnline) {
+                        statusBadge.textContent = 'Online';
+                        statusBadge.classList.remove('offline');
+                        statusBadge.classList.add('online');
+                    } else {
+                        statusBadge.textContent = 'Offline';
+                        statusBadge.classList.remove('online');
+                        statusBadge.classList.add('offline');
+                    }
+                }
+
+                // Update stats
+                document.getElementById('postCount').textContent = user.postCount || 0;
+                document.getElementById('followerCount').textContent = (user.followers ? user.followers.length : 0);
+                document.getElementById('followingCount').textContent = (user.following ? user.following.length : 0);
+
+                // Update about tab
+                document.getElementById('aboutEducation').textContent = user.educationLevel || '-';
+                document.getElementById('aboutSchool').textContent = user.school || '-';
+                document.getElementById('aboutYear').textContent = user.yearOfStudy || '-';
+                document.getElementById('joinedDate').textContent = new Date(user.createdAt).toLocaleDateString();
+
+                // Skills
+                if (user.skills && user.skills.length > 0) {
+                    document.getElementById('skillsList').innerHTML = user.skills.map(skill => 
+                        `<span class="badge">${skill}</span>`
+                    ).join('');
+                }
+
+                // Interests
+                if (user.interests && user.interests.length > 0) {
+                    document.getElementById('interestsList').innerHTML = user.interests.map(interest => 
+                        `<span class="badge">${interest}</span>`
+                    ).join('');
+                }
+
+                // Action buttons
+                const actionButtons = document.getElementById('actionButtons');
+                if (profileId === currentUserId) {
+                    actionButtons.innerHTML = `<button class="btn-secondary" onclick="alert('Edit profile coming soon')">Edit Profile</button>`;
+                } else {
+                    const isFollowing = user.followers && user.followers.some(f => (typeof f === 'string' ? f : f._id) === currentUserId);
+                    actionButtons.innerHTML = `
+                        <button class="btn-primary follow-toggle-btn" data-user-id="${profileId}">
+                            ${isFollowing ? 'Following' : 'Follow'}
+                        </button>
+                        <button class="btn-secondary" onclick="window.location.href='chat.html?user=${profileId}'">Message</button>
+                    `;
+                    document.querySelector('.follow-toggle-btn').addEventListener('click', () => toggleFollow(profileId));
+                }
+
+                // Load tab content
+                loadUserPosts(profileId);
+                loadFollowers(user);
+                loadFollowing(user);
+            } catch (error) {
+                console.error('Error loading profile:', error);
+                document.getElementById('userName').textContent = 'User not found';
+            }
+        }
+
+        // Load user posts
+        async function loadUserPosts(userId) {
+            try {
+                const response = await fetch(`/api/forum?limit=20`, {
+                    headers: {
+                        'Authorization': `Bearer ${localStorage.getItem('token')}`
+                    }
+                });
+                const data = await response.json();
+                const container = document.getElementById('userPostsGrid');
+                container.innerHTML = '';
+
+                const userPosts = data.data ? data.data.filter(post => post.author._id === userId) : [];
+
+                if (userPosts.length === 0) {
+                    container.innerHTML = '<div class="empty-state" style="grid-column: 1/-1;"><h3>No posts yet</h3></div>';
+                    return;
+                }
+
+                userPosts.forEach(post => {
+                    const postDiv = document.createElement('div');
+                    postDiv.className = 'post-item';
+                    const imageUrl = post.images && post.images.length > 0 ? post.images[0].url : '';
+                    postDiv.innerHTML = `
+                        <div style="background: url('${imageUrl}') center/cover; background-color: #f0f2f5; height: 200px;"></div>
+                        <div class="post-item-content">
+                            <div class="post-item-title">${post.title}</div>
+                            <div class="post-item-text">${post.content}</div>
+                            <div class="post-item-meta">
+                                <span>${post.likes ? post.likes.length : 0} likes</span>
+                                <span>${post.comments ? post.comments.length : 0} comments</span>
+                            </div>
+                        </div>
+                    `;
+                    postDiv.style.cursor = 'pointer';
+                    postDiv.onclick = () => window.location.href = `feed.html#post-${post._id}`;
+                    container.appendChild(postDiv);
+                });
+            } catch (error) {
+                console.error('Error loading posts:', error);
+            }
+        }
+
+        // Load followers
+        function loadFollowers(user) {
+            const container = document.getElementById('followersList');
+            if (!user.followers || user.followers.length === 0) {
+                container.innerHTML = '<div class="empty-state" style="grid-column: 1/-1;"><h3>No followers yet</h3></div>';
+                return;
+            }
+
+            container.innerHTML = user.followers.map(follower => {
+                const followerObj = typeof follower === 'string' ? { _id: follower } : follower;
+                const onlineClass = followerObj.isOnline ? 'online' : 'offline';
+                const onlineLabel = followerObj.isOnline ? 'Online' : 'Offline';
+                return `
+                <div class="user-card">
+                    <div class="user-avatar">
+                        <img src="${followerObj.profilePicture || 'https://via.placeholder.com/80'}" alt="${followerObj.name || 'User'}">
+                        <span class="status-dot ${onlineClass}" title="${onlineLabel}"></span>
+                    </div>
+                    <div class="user-name">${followerObj.name || 'User'}</div>
+                    <div class="user-info">${followerObj.school || 'Student'}</div>
+                    <div class="user-bio">${followerObj.bio || ''}</div>
+                    <button class="btn-primary" style="width: 100%;" onclick="window.location.href='profile.html?id=${followerObj._id}'">View Profile</button>
+                </div>
+            `;
+            }).join('');
+        }
+
+        // Load following
+        function loadFollowing(user) {
+            const container = document.getElementById('followingList');
+            if (!user.following || user.following.length === 0) {
+                container.innerHTML = '<div class="empty-state" style="grid-column: 1/-1;"><h3>Not following anyone yet</h3></div>';
+                return;
+            }
+
+            container.innerHTML = user.following.map(following => {
+                const followingObj = typeof following === 'string' ? { _id: following } : following;
+                const onlineClass = followingObj.isOnline ? 'online' : 'offline';
+                const onlineLabel = followingObj.isOnline ? 'Online' : 'Offline';
+                return `
+                <div class="user-card">
+                    <div class="user-avatar">
+                        <img src="${followingObj.profilePicture || 'https://via.placeholder.com/80'}" alt="${followingObj.name || 'User'}">
+                        <span class="status-dot ${onlineClass}" title="${onlineLabel}"></span>
+                    </div>
+                    <div class="user-name">${followingObj.name || 'User'}</div>
+                    <div class="user-info">${followingObj.school || 'Student'}</div>
+                    <div class="user-bio">${followingObj.bio || ''}</div>
+                    <button class="btn-primary" style="width: 100%;" onclick="window.location.href='profile.html?id=${followingObj._id}'">View Profile</button>
+                </div>
+            `;
+            }).join('');
+        }
+
+        // Toggle follow
+        async function toggleFollow(targetUserId) {
+            try {
+                const btn = document.querySelector('.follow-toggle-btn');
+                const isFollowing = btn.textContent.toLowerCase() === 'following';
+
+                if (isFollowing) {
+                    await api.unfollowUser(targetUserId);
+                    btn.textContent = 'Follow';
+                } else {
+                    await api.followUser(targetUserId);
+                    btn.textContent = 'Following';
+                }
+            } catch (error) {
+                console.error('Error toggling follow:', error);
+            }
+        }
+
+        // Tab switching
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', (e) => {
+                const tabName = e.target.dataset.tab;
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(content => content.style.display = 'none');
+                e.target.classList.add('active');
+                document.getElementById(`${tabName}-tab`).style.display = 'block';
+            });
+        });
+
+        // Logout
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            localStorage.removeItem('userId');
+            window.location.href = 'login.html';
+        });
+
+        // Initialize
+        if (checkAuth()) {
+            loadCurrentUser().then(() => loadProfile());
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Hub - Settings</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .settings-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .settings-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .settings-hero p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .settings-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .settings-section {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .section-header {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .section-header h2 {
+            margin: 0;
+            color: #2c3e50;
+            font-size: 1.3rem;
+        }
+
+        .section-content {
+            padding: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+            margin: 0;
+        }
+
+        .checkbox-group label {
+            margin: 0;
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .radio-option input[type="radio"] {
+            margin: 0;
+        }
+
+        .radio-option label {
+            margin: 0;
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        .btn-primary, .btn-secondary, .btn-danger {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #667eea;
+            border: 1px solid #e0e0e0;
+        }
+
+        .btn-secondary:hover {
+            background: #e9ecef;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        .settings-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            padding-top: 1rem;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .notification-settings {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .notification-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+        }
+
+        .notification-info h4 {
+            margin: 0 0 0.25rem 0;
+            color: #2c3e50;
+        }
+
+        .notification-info p {
+            margin: 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: 0.4s;
+            border-radius: 24px;
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: 0.4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .toggle-slider {
+            background-color: #667eea;
+        }
+
+        input:checked + .toggle-slider:before {
+            transform: translateX(26px);
+        }
+
+        .privacy-settings {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .privacy-item {
+            padding: 1rem;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+        }
+
+        .privacy-item h4 {
+            margin: 0 0 0.5rem 0;
+            color: #2c3e50;
+        }
+
+        .privacy-item p {
+            margin: 0 0 1rem 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .danger-zone {
+            border: 2px solid #dc3545;
+            background: #fff5f5;
+        }
+
+        .danger-zone .section-header {
+            background: #fee;
+            border-bottom-color: #dc3545;
+        }
+
+        .danger-zone .section-header h2 {
+            color: #dc3545;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            text-align: center;
+        }
+
+        .modal-header {
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-header h2 {
+            margin: 0 0 0.5rem 0;
+            color: #2c3e50;
+        }
+
+        .modal-header p {
+            margin: 0;
+            color: #666;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">⚙️ Student Hub</div>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">☰</button>
+            <ul id="navMenu">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="notes.html">Notes</a></li>
+                <li><a href="jobs.html">Jobs</a></li>
+                <li><a href="marketplace.html">Marketplace</a></li>
+                <li><a href="forum.html">Forum</a></li>
+                <li><a href="chat.html">Chat</a></li>
+                <li><a href="profile.html">Profile</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="settings-hero">
+            <h1>⚙️ Account Settings</h1>
+            <p>Manage your account preferences and privacy settings</p>
+        </section>
+
+        <div class="container">
+            <div class="settings-container">
+                <!-- Account Settings -->
+                <div class="settings-section">
+                    <div class="section-header">
+                        <h2>🔐 Account Settings</h2>
+                    </div>
+                    <div class="section-content">
+                        <form id="accountForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="currentPassword">Current Password</label>
+                                    <input type="password" id="currentPassword" placeholder="Enter current password">
+                                </div>
+                                <div class="form-group">
+                                    <label for="newPassword">New Password</label>
+                                    <input type="password" id="newPassword" placeholder="Enter new password">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="confirmPassword">Confirm New Password</label>
+                                <input type="password" id="confirmPassword" placeholder="Confirm new password">
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" placeholder="your.email@example.com">
+                            </div>
+                            <div class="settings-actions">
+                                <button type="submit" class="btn-primary" id="saveAccountBtn">
+                                    💾 Save Changes
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Notification Settings -->
+                <div class="settings-section">
+                    <div class="section-header">
+                        <h2>🔔 Notification Preferences</h2>
+                    </div>
+                    <div class="section-content">
+                        <div class="notification-settings">
+                            <div class="notification-item">
+                                <div class="notification-info">
+                                    <h4>Email Notifications</h4>
+                                    <p>Receive email updates about your account activity</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="emailNotifications" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+
+                            <div class="notification-item">
+                                <div class="notification-info">
+                                    <h4>Forum Replies</h4>
+                                    <p>Get notified when someone replies to your forum posts</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="forumNotifications" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+
+                            <div class="notification-item">
+                                <div class="notification-info">
+                                    <h4>Chat Messages</h4>
+                                    <p>Receive notifications for new chat messages</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="chatNotifications" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+
+                            <div class="notification-item">
+                                <div class="notification-info">
+                                    <h4>Job Alerts</h4>
+                                    <p>Get notified about new job postings matching your interests</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="jobNotifications">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+
+                            <div class="notification-item">
+                                <div class="notification-info">
+                                    <h4>Marketing Emails</h4>
+                                    <p>Receive updates about new features and platform news</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="marketingNotifications">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="settings-actions">
+                            <button class="btn-primary" id="saveNotificationsBtn">
+                                💾 Save Preferences
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Privacy Settings -->
+                <div class="settings-section">
+                    <div class="section-header">
+                        <h2>🔒 Privacy Settings</h2>
+                    </div>
+                    <div class="section-content">
+                        <div class="privacy-settings">
+                            <div class="privacy-item">
+                                <h4>Profile Visibility</h4>
+                                <p>Control who can see your profile information</p>
+                                <div class="radio-group">
+                                    <div class="radio-option">
+                                        <input type="radio" id="profilePublic" name="profileVisibility" value="public" checked>
+                                        <label for="profilePublic">🌐 Public - Everyone can see your profile</label>
+                                    </div>
+                                    <div class="radio-option">
+                                        <input type="radio" id="profileStudents" name="profileVisibility" value="students">
+                                        <label for="profileStudents">🎓 Students Only - Only registered students</label>
+                                    </div>
+                                    <div class="radio-option">
+                                        <input type="radio" id="profilePrivate" name="profileVisibility" value="private">
+                                        <label for="profilePrivate">🔒 Private - Only you can see your profile</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="privacy-item">
+                                <h4>Activity Status</h4>
+                                <p>Show when you're online and active</p>
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="showOnlineStatus" checked>
+                                    <label for="showOnlineStatus">Show online status to other users</label>
+                                </div>
+                            </div>
+
+                            <div class="privacy-item">
+                                <h4>Data Sharing</h4>
+                                <p>Allow anonymous usage data to help improve the platform</p>
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="dataSharing">
+                                    <label for="dataSharing">Share anonymous usage data for platform improvement</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="settings-actions">
+                            <button class="btn-primary" id="savePrivacyBtn">
+                                💾 Save Privacy Settings
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Danger Zone -->
+                <div class="settings-section danger-zone">
+                    <div class="section-header">
+                        <h2>⚠️ Danger Zone</h2>
+                    </div>
+                    <div class="section-content">
+                        <div class="privacy-item">
+                            <h4>Delete Account</h4>
+                            <p>Permanently delete your account and all associated data. This action cannot be undone.</p>
+                            <button class="btn-danger" id="deleteAccountBtn">
+                                🗑️ Delete Account
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Delete Account Modal -->
+    <div class="modal" id="deleteAccountModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>⚠️ Delete Account</h2>
+                <p>Are you sure you want to delete your account? This action cannot be undone and will permanently remove all your data.</p>
+            </div>
+
+            <div class="form-group">
+                <label for="deleteConfirmation">Type "DELETE" to confirm</label>
+                <input type="text" id="deleteConfirmation" placeholder="DELETE">
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn-secondary" id="cancelDelete">Cancel</button>
+                <button class="btn-danger" id="confirmDelete" disabled>
+                    🗑️ Yes, Delete My Account
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Student Hub</h4>
+                <p>Connecting students worldwide for academic success and collaboration.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="jobs.html">Job Board</a></li>
+                    <li><a href="marketplace.html">Marketplace</a></li>
+                    <li><a href="forum.html">Discussion Forum</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#help">Help Center</a></li>
+                    <li><a href="#contact">Contact Us</a></li>
+                    <li><a href="#privacy">Privacy Policy</a></li>
+                    <li><a href="#terms">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Student Hub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth-handler.js"></script>
+    <script>
+        // Settings functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            loadSettings();
+            setupEventListeners();
+        });
+
+        function setupEventListeners() {
+            // Account form
+            document.getElementById('accountForm').addEventListener('submit', handleAccountUpdate);
+
+            // Notification settings
+            document.getElementById('saveNotificationsBtn').addEventListener('click', saveNotificationSettings);
+
+            // Privacy settings
+            document.getElementById('savePrivacyBtn').addEventListener('click', savePrivacySettings);
+
+            // Delete account
+            document.getElementById('deleteAccountBtn').addEventListener('click', openDeleteModal);
+            document.getElementById('cancelDelete').addEventListener('click', closeDeleteModal);
+            document.getElementById('deleteAccountModal').addEventListener('click', function(e) {
+                if (e.target === this) closeDeleteModal();
+            });
+
+            // Delete confirmation
+            document.getElementById('deleteConfirmation').addEventListener('input', function() {
+                const confirmBtn = document.getElementById('confirmDelete');
+                confirmBtn.disabled = this.value !== 'DELETE';
+            });
+
+            document.getElementById('confirmDelete').addEventListener('click', handleAccountDeletion);
+        }
+
+        async function loadSettings() {
+            try {
+                const response = await api.getSettings();
+                const settings = response.data;
+
+                // Populate account info
+                document.getElementById('email').value = settings.email || '';
+
+                // Populate notification settings
+                document.getElementById('emailNotifications').checked = settings.emailNotifications !== false;
+                document.getElementById('forumNotifications').checked = settings.forumNotifications !== false;
+                document.getElementById('chatNotifications').checked = settings.chatNotifications !== false;
+                document.getElementById('jobNotifications').checked = settings.jobNotifications || false;
+                document.getElementById('marketingNotifications').checked = settings.marketingNotifications || false;
+
+                // Populate privacy settings
+                const profileVisibility = document.querySelector(`input[name="profileVisibility"][value="${settings.profileVisibility || 'public'}"]`);
+                if (profileVisibility) profileVisibility.checked = true;
+
+                document.getElementById('showOnlineStatus').checked = settings.showOnlineStatus !== false;
+                document.getElementById('dataSharing').checked = settings.dataSharing || false;
+
+            } catch (error) {
+                console.error('Failed to load settings:', error);
+                showNotification('Failed to load settings', 'error');
+            }
+        }
+
+        async function handleAccountUpdate(e) {
+            e.preventDefault();
+
+            const saveBtn = document.getElementById('saveAccountBtn');
+            const originalText = saveBtn.textContent;
+
+            try {
+                saveBtn.textContent = '💾 Saving...';
+                saveBtn.disabled = true;
+
+                const currentPassword = document.getElementById('currentPassword').value;
+                const newPassword = document.getElementById('newPassword').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+                const email = document.getElementById('email').value;
+
+                // Validate passwords
+                if (newPassword && newPassword !== confirmPassword) {
+                    throw new Error('New passwords do not match');
+                }
+
+                if (newPassword && !currentPassword) {
+                    throw new Error('Current password is required to change password');
+                }
+
+                const updateData = { email };
+                if (newPassword) {
+                    updateData.currentPassword = currentPassword;
+                    updateData.newPassword = newPassword;
+                }
+
+                const response = await api.updateAccount(updateData);
+
+                if (response.success) {
+                    showNotification('Account updated successfully!', 'success');
+                    document.getElementById('accountForm').reset();
+                }
+            } catch (error) {
+                showNotification(error.message || 'Failed to update account', 'error');
+            } finally {
+                saveBtn.textContent = originalText;
+                saveBtn.disabled = false;
+            }
+        }
+
+        async function saveNotificationSettings() {
+            const settings = {
+                emailNotifications: document.getElementById('emailNotifications').checked,
+                forumNotifications: document.getElementById('forumNotifications').checked,
+                chatNotifications: document.getElementById('chatNotifications').checked,
+                jobNotifications: document.getElementById('jobNotifications').checked,
+                marketingNotifications: document.getElementById('marketingNotifications').checked
+            };
+
+            try {
+                const response = await api.updateNotificationSettings(settings);
+                if (response.success) {
+                    showNotification('Notification preferences saved!', 'success');
+                }
+            } catch (error) {
+                showNotification('Failed to save notification settings', 'error');
+            }
+        }
+
+        async function savePrivacySettings() {
+            const settings = {
+                profileVisibility: document.querySelector('input[name="profileVisibility"]:checked').value,
+                showOnlineStatus: document.getElementById('showOnlineStatus').checked,
+                dataSharing: document.getElementById('dataSharing').checked
+            };
+
+            try {
+                const response = await api.updatePrivacySettings(settings);
+                if (response.success) {
+                    showNotification('Privacy settings saved!', 'success');
+                }
+            } catch (error) {
+                showNotification('Failed to save privacy settings', 'error');
+            }
+        }
+
+        function openDeleteModal() {
+            document.getElementById('deleteAccountModal').classList.add('show');
+        }
+
+        function closeDeleteModal() {
+            document.getElementById('deleteAccountModal').classList.remove('show');
+            document.getElementById('deleteConfirmation').value = '';
+            document.getElementById('confirmDelete').disabled = true;
+        }
+
+        async function handleAccountDeletion() {
+            try {
+                const response = await api.deleteAccount();
+                if (response.success) {
+                    localStorage.removeItem('token');
+                    localStorage.removeItem('userId');
+                    showNotification('Account deleted successfully', 'success');
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 2000);
+                }
+            } catch (error) {
+                showNotification('Failed to delete account', 'error');
+            }
+        }
+
+        function showNotification(message, type = 'info') {
+            // Remove existing notifications
+            const existing = document.querySelector('.notification');
+            if (existing) existing.remove();
+
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 15px 20px;
+                border-radius: 5px;
+                color: white;
+                font-weight: bold;
+                z-index: 9999;
+                background-color: ${type === 'success' ? '#4CAF50' : type === 'error' ? '#f44336' : '#2196F3'};
+                animation: slideIn 0.3s ease-out;
+            `;
+
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease-out';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

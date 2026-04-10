@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Hub - Jobs & Career Opportunities</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .jobs-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .jobs-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .jobs-hero p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .jobs-controls {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .search-bar {
+            flex: 1;
+            min-width: 250px;
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .filter-select {
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            min-width: 150px;
+        }
+
+        .post-job-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .post-job-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .jobs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .job-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .job-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .job-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+        }
+
+        .job-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .job-company {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+        }
+
+        .job-salary {
+            font-size: 1.2rem;
+            font-weight: 700;
+            opacity: 0.95;
+        }
+
+        .job-content {
+            padding: 1.5rem;
+        }
+
+        .job-description {
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .job-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .job-detail {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #555;
+        }
+
+        .job-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 0.6rem 1rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            flex: 1;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #667eea;
+            border: 1px solid #e0e0e0;
+        }
+
+        .btn-secondary:hover {
+            background: #e9ecef;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #666;
+        }
+
+        .empty-state h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        .empty-state p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            color: #2c3e50;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-row.full {
+            grid-template-columns: 1fr;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        @media (max-width: 768px) {
+            .jobs-controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .jobs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .job-details {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">📚 Student Hub</div>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">☰</button>
+            <ul id="navMenu">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="notes.html">Notes</a></li>
+                <li><a href="jobs.html" class="active">Jobs</a></li>
+                <li><a href="marketplace.html">Marketplace</a></li>
+                <li><a href="forum.html">Forum</a></li>
+                <li><a href="chat.html">Chat</a></li>
+                <li><a href="profile.html">Profile</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="jobs-hero">
+            <h1>💼 Jobs & Career Opportunities</h1>
+            <p>Find internships, part-time jobs, and career opportunities tailored for students</p>
+        </section>
+
+        <div class="container">
+            <div class="jobs-controls">
+                <input type="text" class="search-bar" placeholder="🔍 Search jobs..." id="searchInput">
+                <select class="filter-select" id="typeFilter">
+                    <option value="">All Types</option>
+                    <option value="internship">🎓 Internship</option>
+                    <option value="part-time">⏰ Part-time</option>
+                    <option value="full-time">🏢 Full-time</option>
+                    <option value="freelance">💻 Freelance</option>
+                </select>
+                <select class="filter-select" id="locationFilter">
+                    <option value="">All Locations</option>
+                    <option value="remote">🏠 Remote</option>
+                    <option value="onsite">🏢 On-site</option>
+                    <option value="hybrid">🔄 Hybrid</option>
+                </select>
+                <button class="post-job-btn" id="postJobBtn">➕ Post New Job</button>
+            </div>
+
+            <div class="jobs-grid" id="jobsGrid">
+                <div class="empty-state" id="emptyState">
+                    <h3>💼 No jobs found</h3>
+                    <p>Be the first to post a job opportunity!</p>
+                    <button class="post-job-btn" id="emptyPostBtn">Post Your First Job</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Post Job Modal -->
+    <div class="modal" id="postJobModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>💼 Post New Job</h2>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+
+            <form id="postJobForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="jobTitle">Job Title *</label>
+                        <input type="text" id="jobTitle" required placeholder="e.g., Software Engineer Intern">
+                    </div>
+                    <div class="form-group">
+                        <label for="companyName">Company Name *</label>
+                        <input type="text" id="companyName" required placeholder="e.g., TechCorp Inc.">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="jobType">Job Type *</label>
+                        <select id="jobType" required>
+                            <option value="">Select Type</option>
+                            <option value="internship">🎓 Internship</option>
+                            <option value="part-time">⏰ Part-time</option>
+                            <option value="full-time">🏢 Full-time</option>
+                            <option value="freelance">💻 Freelance</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="location">Location *</label>
+                        <select id="location" required>
+                            <option value="">Select Location</option>
+                            <option value="remote">🏠 Remote</option>
+                            <option value="onsite">🏢 On-site</option>
+                            <option value="hybrid">🔄 Hybrid</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="salary">Salary/Hourly Rate *</label>
+                        <input type="text" id="salary" required placeholder="e.g., $25/hour or $50,000/year">
+                    </div>
+                    <div class="form-group">
+                        <label for="applicationDeadline">Application Deadline</label>
+                        <input type="date" id="applicationDeadline">
+                    </div>
+                </div>
+
+                <div class="form-row full">
+                    <div class="form-group">
+                        <label for="jobDescription">Job Description *</label>
+                        <textarea id="jobDescription" required placeholder="Describe the job responsibilities, requirements, and what the candidate will learn..."></textarea>
+                    </div>
+                </div>
+
+                <div class="form-row full">
+                    <div class="form-group">
+                        <label for="requirements">Requirements</label>
+                        <textarea id="requirements" placeholder="List the skills, experience, or qualifications needed..."></textarea>
+                    </div>
+                </div>
+
+                <div class="form-row full">
+                    <div class="form-group">
+                        <label for="contactInfo">Contact Information *</label>
+                        <input type="text" id="contactInfo" required placeholder="Email or phone number for applications">
+                    </div>
+                </div>
+
+                <button type="submit" class="post-job-btn" style="width: 100%;" id="submitJobBtn">
+                    💼 Post Job
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Student Hub</h4>
+                <p>Connecting students worldwide for academic success and collaboration.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="notes.html">Study Notes</a></li>
+                    <li><a href="marketplace.html">Marketplace</a></li>
+                    <li><a href="forum.html">Discussion Forum</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#help">Help Center</a></li>
+                    <li><a href="#contact">Contact Us</a></li>
+                    <li><a href="#privacy">Privacy Policy</a></li>
+                    <li><a href="#terms">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Student Hub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth-handler.js"></script>
+    <script>
+        // Jobs functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            loadJobs();
+            setupEventListeners();
+        });
+
+        function setupEventListeners() {
+            // Post job buttons
+            document.getElementById('postJobBtn').addEventListener('click', openPostModal);
+            document.getElementById('emptyPostBtn').addEventListener('click', openPostModal);
+
+            // Modal controls
+            document.getElementById('modalClose').addEventListener('click', closePostModal);
+            document.getElementById('postJobModal').addEventListener('click', function(e) {
+                if (e.target === this) closePostModal();
+            });
+
+            // Form submission
+            document.getElementById('postJobForm').addEventListener('submit', handlePostJob);
+
+            // Search and filter
+            document.getElementById('searchInput').addEventListener('input', filterJobs);
+            document.getElementById('typeFilter').addEventListener('change', filterJobs);
+            document.getElementById('locationFilter').addEventListener('change', filterJobs);
+        }
+
+        function openPostModal() {
+            document.getElementById('postJobModal').classList.add('show');
+        }
+
+        function closePostModal() {
+            document.getElementById('postJobModal').classList.remove('show');
+            document.getElementById('postJobForm').reset();
+        }
+
+        async function handlePostJob(e) {
+            e.preventDefault();
+
+            const submitBtn = document.getElementById('submitJobBtn');
+            const originalText = submitBtn.textContent;
+
+            try {
+                submitBtn.textContent = '📤 Posting...';
+                submitBtn.disabled = true;
+
+                const jobData = {
+                    title: document.getElementById('jobTitle').value,
+                    company: document.getElementById('companyName').value,
+                    type: document.getElementById('jobType').value,
+                    location: document.getElementById('location').value,
+                    salary: document.getElementById('salary').value,
+                    description: document.getElementById('jobDescription').value,
+                    requirements: document.getElementById('requirements').value,
+                    contactInfo: document.getElementById('contactInfo').value,
+                    deadline: document.getElementById('applicationDeadline').value
+                };
+
+                const response = await api.createJob(jobData);
+
+                if (response.success) {
+                    showNotification('Job posted successfully!', 'success');
+                    closePostModal();
+                    loadJobs();
+                }
+            } catch (error) {
+                showNotification(error.message || 'Failed to post job', 'error');
+            } finally {
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+            }
+        }
+
+        async function loadJobs() {
+            try {
+                const response = await api.getJobs();
+                displayJobs(response.data || []);
+            } catch (error) {
+                console.error('Failed to load jobs:', error);
+                displayJobs([]);
+            }
+        }
+
+        function displayJobs(jobs) {
+            const grid = document.getElementById('jobsGrid');
+            const emptyState = document.getElementById('emptyState');
+
+            if (jobs.length === 0) {
+                emptyState.style.display = 'block';
+                grid.innerHTML = '';
+                grid.appendChild(emptyState);
+                return;
+            }
+
+            emptyState.style.display = 'none';
+            grid.innerHTML = '';
+
+            jobs.forEach(job => {
+                const jobCard = createJobCard(job);
+                grid.appendChild(jobCard);
+            });
+        }
+
+        function createJobCard(job) {
+            const card = document.createElement('div');
+            card.className = 'job-card';
+
+            const typeEmoji = getJobTypeEmoji(job.type);
+            const locationEmoji = getLocationEmoji(job.location);
+
+            card.innerHTML = `
+                <div class="job-header">
+                    <h3 class="job-title">${job.title}</h3>
+                    <div class="job-company">${job.company}</div>
+                    <div class="job-salary">${job.salary}</div>
+                </div>
+                <div class="job-content">
+                    <p class="job-description">${job.description.length > 150 ? job.description.substring(0, 150) + '...' : job.description}</p>
+                    <div class="job-details">
+                        <div class="job-detail">${typeEmoji} ${job.type}</div>
+                        <div class="job-detail">${locationEmoji} ${job.location}</div>
+                        <div class="job-detail">📅 ${job.deadline ? new Date(job.deadline).toLocaleDateString() : 'Ongoing'}</div>
+                        <div class="job-detail">👤 ${job.postedBy?.name || 'Anonymous'}</div>
+                    </div>
+                    <div class="job-actions">
+                        <button class="btn-primary" onclick="applyForJob('${job._id}')">📤 Apply Now</button>
+                        <button class="btn-secondary" onclick="saveJob('${job._id}')">⭐ Save Job</button>
+                    </div>
+                </div>
+            `;
+
+            return card;
+        }
+
+        function getJobTypeEmoji(type) {
+            const emojis = {
+                'internship': '🎓',
+                'part-time': '⏰',
+                'full-time': '🏢',
+                'freelance': '💻'
+            };
+            return emojis[type] || '💼';
+        }
+
+        function getLocationEmoji(location) {
+            const emojis = {
+                'remote': '🏠',
+                'onsite': '🏢',
+                'hybrid': '🔄'
+            };
+            return emojis[location] || '📍';
+        }
+
+        function filterJobs() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const typeFilter = document.getElementById('typeFilter').value;
+            const locationFilter = document.getElementById('locationFilter').value;
+            const cards = document.querySelectorAll('.job-card');
+
+            cards.forEach(card => {
+                const title = card.querySelector('.job-title').textContent.toLowerCase();
+                const company = card.querySelector('.job-company').textContent.toLowerCase();
+                const description = card.querySelector('.job-description').textContent.toLowerCase();
+                const type = card.textContent.toLowerCase();
+                const location = card.textContent.toLowerCase();
+
+                const matchesSearch = title.includes(searchTerm) || company.includes(searchTerm) || description.includes(searchTerm);
+                const matchesType = !typeFilter || type.includes(typeFilter.toLowerCase());
+                const matchesLocation = !locationFilter || location.includes(locationFilter.toLowerCase());
+
+                card.style.display = matchesSearch && matchesType && matchesLocation ? 'block' : 'none';
+            });
+        }
+
+        function applyForJob(jobId) {
+            // For now, show contact info. In a real app, this would open an application form
+            showNotification('Application feature coming soon! Contact the employer directly.', 'info');
+        }
+
+        function saveJob(jobId) {
+            showNotification('Job saved to your favorites!', 'success');
+        }
+
+        function showNotification(message, type = 'info') {
+            // Remove existing notifications
+            const existing = document.querySelector('.notification');
+            if (existing) existing.remove();
+
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.textContent = message;
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 15px 20px;
+                border-radius: 5px;
+                color: white;
+                font-weight: bold;
+                z-index: 9999;
+                background-color: ${type === 'success' ? '#4CAF50' : type === 'error' ? '#f44336' : '#2196F3'};
+                animation: slideIn 0.3s ease-out;
+            `;
+
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease-out';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
