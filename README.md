@@ -1,4 +1,5 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 # Student Hub - Professional Education Platform
 
 A comprehensive web platform designed for students to connect, collaborate, and access opportunities within their educational community.
@@ -404,3 +405,7 @@ Created as a comprehensive student platform for connecting and supporting the gl
 # Student-Hub
 A website built to help students in all Academic levels to study, find Jobs and also post in marketplace what they might want to sell or purchase.
 >>>>>>> 05c37fb75d9a08874e301716bb15952ca57a1409
+=======
+# Student-Hub
+A website built to help students in all Academic levels to study, find Jobs and also post in marketplace what they might want to sell or purchase.
+>>>>>>> 42ad3303752d3cfed980c43e55ed8d2f264cafa9
